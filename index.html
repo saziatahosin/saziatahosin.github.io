@@ -7,150 +7,162 @@
 <meta property="og:title" content="Mst. Sazia Tahosin · AI for Medical Imaging & Health">
 <meta property="og:description" content="MRes researcher at UniSQ. Explainable and federated AI for medical imaging.">
 <meta property="og:image" content="assets/logo.svg">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})()</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<main id="main">
 
-<!-- HERO -->
 <section class="hero">
   <canvas id="net" aria-hidden="true"></canvas>
-  <div class="gridlines"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="status"><span class="dot"></span>MRes researcher · University of Southern Queensland · Fully funded scholarship</div>
-      <h1><span class="line"><span>Mst. Sazia</span></span><span class="line"><span class="grad-text">Tahosin</span></span></h1>
-      <div class="focus" aria-live="polite">
-        <span class="focus-label">Research focus</span>
-        <div class="focus-lines" id="focus">
+      <p class="role" data-reveal>AI researcher · medical and environmental imaging</p>
+      <h1><span class="line"><span>Mst. Sazia</span></span><span class="line"><span class="accent-word">Tahosin</span></span></h1>
+      <div class="focus" data-reveal style="--d:3">
+        <div class="focus-lines" id="focus" aria-live="polite">
           <span><em>Explainable AI</em> for medical imaging</span>
-          <span><em>Federated learning</em> for patient privacy</span>
+          <span><em>Federated learning</em> that keeps patient data private</span>
           <span><em>Deep learning</em> for cancer diagnosis</span>
-          <span><em>AI for women’s</em>, maternal and child health</span>
+          <span><em>Machine learning</em> for maternal and child health</span>
           <span><em>Satellite imagery</em> for drought monitoring</span>
         </div>
-        <div class="focus-dots" id="focusDots"></div>
+        <div class="focus-nav" id="focusNav"></div>
       </div>
-      <p class="lede">I work on AI for medical and environmental imaging: models that explain their decisions, protect privacy and hold up in the real world, from hospital scans to satellite images of drought.</p>
-      <div class="btns">
-        <a class="btn primary" href="publications.html">Explore publications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="lede" data-reveal style="--d:4">I build AI for medical and environmental imaging: models that explain their decisions, protect patient privacy and hold up outside the lab, from hospital scans to satellite images of drought.</p>
+      <div class="btns" data-reveal style="--d:5">
+        <a class="btn primary" href="publications.html" data-icon-end="arrowR"><span id="cta-papers">Read the publications</span></a>
         <a class="btn" href="research.html">Research areas</a>
-        <a class="btn" href="contact.html">Collaborate</a>
       </div>
     </div>
-    <div class="orb" aria-hidden="true">
-      <div class="ring"></div><div class="ring"></div>
-      <!-- To use a photo: replace the img below with <img class="photo" src="assets/photo.jpg" alt=""> -->
-      <div class="core"><img src="assets/logo.svg" alt=""></div>
-      <div class="sat s1"><span>Artificial intelligence</span></div>
-      <div class="sat s2"><span>Deep learning</span></div>
-      <div class="sat s3"><span>Explainable AI</span></div>
-      <div class="sat s4"><span>Machine learning</span></div>
-      <div class="sat s5"><span>Medical imaging</span></div>
-      <div class="sat s6"><span>Earth observation</span></div>
-    </div>
+    <aside class="glance" aria-label="At a glance" data-reveal style="--d:6">
+      <dl>
+        <div class="row"><dt>Now</dt><dd><b>Master of Research</b>, University of Southern Queensland. Fully funded scholarship.</dd></div>
+        <div class="row"><dt>Newest paper</dt><dd id="newest">Loading from OpenAlex</dd></div>
+        <div class="row"><dt>Reviews for</dt><dd><i>Scientific Reports</i> and other journals</dd></div>
+      </dl>
+      <div class="figs">
+        <div><b id="st-cites" class="tnum">574</b><span>Citations</span></div>
+        <div><b id="st-h" class="tnum">13</b><span>h-index</span></div>
+        <div><b id="st-works" class="tnum">19</b><span>Published works</span></div>
+      </div>
+      <div id="sparkBox" hidden>
+        <div class="spark" id="spark" role="img"></div>
+        <div class="spark-x"><span id="sparkFrom"></span><span>Citations per year</span><span id="sparkTo"></span></div>
+      </div>
+      <p class="live" id="sync" data-state="loading" aria-live="polite">Loading the latest figures from OpenAlex</p>
+    </aside>
   </div>
-  <div class="scroll-cue">SCROLL<i></i></div>
 </section>
 
-<!-- STATS -->
-<section class="s" style="padding-top:40px">
+<section class="venues" aria-labelledby="venues-h">
   <div class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><small>LIVE</small><b id="st-cites">574</b><span>Citations</span></div>
-      <div class="stat"><small>LIVE</small><b id="st-h">13</b><span>h-index</span></div>
-      <div class="stat"><small>LIVE</small><b id="st-works">19</b><span>Published works</span></div>
-      <div class="stat"><b>9</b><span>Q1 / Q2 journal papers</span></div>
-    </div>
-    <p class="sync-note" id="sync">Connecting to OpenAlex…</p>
+    <h2 id="venues-h">Published in</h2>
+    <ul>
+      <li>Scientific Reports</li><li>IEEE J. Biomedical &amp; Health Informatics</li><li>Neural Computing &amp; Applications</li><li>IEEE Access</li><li>Advanced Intelligent Systems</li><li>Informatics in Medicine Unlocked</li><li>CRC Press</li>
+    </ul>
   </div>
 </section>
 
-<!-- VENUES -->
-<div class="marquee" aria-label="Published in">
-  <div class="track">
-    <span>Scientific Reports</span><span>IEEE J. Biomedical &amp; Health Informatics</span><span>Neural Computing &amp; Applications</span><span>IEEE Access</span><span>Advanced Intelligent Systems</span><span>Informatics in Medicine Unlocked</span><span>CRC Press</span>
-    <span>Scientific Reports</span><span>IEEE J. Biomedical &amp; Health Informatics</span><span>Neural Computing &amp; Applications</span><span>IEEE Access</span><span>Advanced Intelligent Systems</span><span>Informatics in Medicine Unlocked</span><span>CRC Press</span>
-  </div>
-</div>
-
-<!-- RESEARCH PREVIEW -->
 <section class="s">
   <div class="wrap">
-    <div class="s-head reveal">
-      <div><p class="kicker">What I work on</p><h2>AI that is <span class="grad-text">accurate, transparent</span> and safe to deploy.</h2></div>
-      <a class="link-arrow" href="research.html">All research areas →</a>
+    <div class="s-head" data-reveal>
+      <div><p class="label">What I work on</p><h2>AI that is accurate, transparent and safe to deploy.</h2></div>
+      <a class="more" href="research.html" data-icon-end="arrowR">All research areas</a>
     </div>
-    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-      <article class="card reveal"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><h3>Medical image analysis</h3><p>Transformers and transfer learning for tumour, X-ray, CT and histopathology diagnosis.</p></article>
-      <article class="card reveal d1"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div><h3>Explainable AI</h3><p>Making every prediction traceable, so clinicians can see why a model decided.</p></article>
-      <article class="card reveal d2"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Privacy-preserving learning</h3><p>Federated and self-supervised models that learn across institutions without moving data.</p></article>
-      <article class="card reveal d3"><span class="num">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h3>Women’s &amp; child health</h3><p>Risk prediction for maternal, fetal and women’s health in low-resource settings.</p></article>
-      <article class="card env reveal"><span class="num">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Environmental AI</h3><p>Satellite imagery and deep learning to monitor and forecast drought.</p></article>
-    </div>
+    <ol class="areas">
+      <li data-reveal><span class="n">01</span><h3>Medical image analysis</h3><p>Transformers and transfer learning for tumour, X-ray, CT and histopathology diagnosis.</p></li>
+      <li data-reveal style="--d:1"><span class="n">02</span><h3>Explainable AI</h3><p>Making every prediction traceable, so clinicians can see why a model decided.</p></li>
+      <li data-reveal><span class="n">03</span><h3>Privacy-preserving learning</h3><p>Federated and self-supervised models that learn across institutions without moving data.</p></li>
+      <li data-reveal style="--d:1"><span class="n">04</span><h3>Women’s &amp; child health</h3><p>Risk prediction for maternal, fetal and women’s health in low-resource settings.</p></li>
+      <li data-reveal><span class="n">05</span><h3>Environmental AI</h3><p>Satellite imagery and deep learning to monitor and forecast drought.</p></li>
+      <li data-reveal style="--d:1"><span class="n">06</span><h3>Clinical prediction &amp; Bangla NLP</h3><p>Tabular models for heart, thyroid and liver disease, and language models for Bangla.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- FEATURED PAPERS -->
-<section class="s" style="padding-top:20px">
+<section class="s" style="padding-top:0">
   <div class="wrap">
-    <div class="s-head reveal">
-      <div><p class="kicker">Selected work</p><h2>Featured publications</h2></div>
-      <a class="link-arrow" href="publications.html">All publications →</a>
+    <div class="s-head" data-reveal>
+      <div><p class="label">Selected work</p><h2>Featured publications</h2></div>
+      <a class="more" href="publications.html" data-icon-end="arrowR">All publications</a>
     </div>
-    <div class="feat" id="featured"></div>
+    <div class="feat" id="featured" aria-busy="true">
+      <div class="paper loading"></div><div class="paper loading"></div><div class="paper loading"></div>
+    </div>
   </div>
 </section>
 
-<!-- JOURNEY -->
-<section class="s">
+<section class="s" style="padding-top:0">
   <div class="wrap split">
-    <div class="sticky reveal"><p class="kicker">Journey</p><h2 style="font-size:clamp(32px,4.4vw,54px)">From Dhaka to Queensland.</h2><p style="color:var(--muted);margin-top:18px">Building AI for health with collaborators across Bangladesh, Australia and beyond.</p><a class="link-arrow" style="margin-top:22px" href="about.html">Full story →</a></div>
-    <div class="timeline">
-      <div class="ti now reveal"><div class="when">NOW</div><h3>Master of Research (MRes)</h3><div class="org">University of Southern Queensland, Australia</div><p>Fully funded research scholarship.</p></div>
-      <div class="ti reveal"><div class="when">2025</div><h3>FedVGM published in IEEE JBHI</h3><div class="org">Undergraduate thesis, graded A+</div><p>Federated learning with explainable AI across multiple medical image datasets.</p></div>
-      <div class="ti reveal"><div class="when">2022 — PRESENT</div><h3>Research Associate</h3><div class="org">Health Informatics Research Lab, Daffodil International University</div><p>International collaborations in computer vision and health informatics with Dr. Md Zahid Hasan and Dr. Sami Azam (Charles Darwin University).</p></div>
-      <div class="ti reveal"><div class="when">2020 — 2024</div><h3>B.Sc. Computer Science &amp; Engineering</h3><div class="org">Daffodil International University · CGPA 3.83/4.00</div></div>
-    </div>
+    <div class="sticky" data-reveal><p class="label">Journey</p><h2>From Dhaka to Queensland.</h2><p class="intro">Building AI for health with collaborators across Bangladesh, Australia and beyond.</p><a class="more" style="margin-top:14px" href="about.html" data-icon-end="arrowR">Full story</a></div>
+    <ol class="timeline">
+      <li class="ti now" data-reveal><div class="when">Now</div><h3>Master of Research (MRes)</h3><div class="org">University of Southern Queensland, Australia</div><p>Fully funded research scholarship.</p></li>
+      <li class="ti" data-reveal><div class="when">2025</div><h3>FedVGM published in IEEE JBHI</h3><div class="org">Undergraduate thesis, graded A+</div><p>Federated learning with explainable AI across multiple medical image datasets.</p></li>
+      <li class="ti" data-reveal><div class="when">2022 to present</div><h3>Research Associate</h3><div class="org">Health Informatics Research Lab, Daffodil International University</div><p>International collaborations in computer vision and health informatics with Dr. Md Zahid Hasan and Dr. Sami Azam (Charles Darwin University).</p></li>
+      <li class="ti" data-reveal><div class="when">2020 to 2024</div><h3>B.Sc. Computer Science &amp; Engineering</h3><div class="org">Daffodil International University · CGPA 3.83/4.00</div></li>
+    </ol>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="s" style="padding-top:20px">
-  <div class="wrap">
-    <div class="cta-band reveal">
-      <p class="kicker" style="justify-content:center">Open to collaboration</p>
-      <h2>Let’s build <span class="grad-text">trustworthy AI</span> for healthcare together.</h2>
-      <p>I’m always happy to talk about research collaborations, datasets and ideas in medical AI.</p>
-      <div class="btns"><a class="btn primary" href="contact.html">Get in touch</a><a class="btn cv-link" href="cv.pdf" target="_blank" rel="noopener">Download CV</a></div>
+<section class="s" style="padding-top:0">
+  <div class="wrap"><div class="closing" data-reveal>
+    <div>
+      <p class="label">Open to collaboration</p>
+      <h2>Let’s build trustworthy AI for healthcare together.</h2>
+      <p>I’m happy to talk about research collaborations, datasets and ideas in medical AI. Email reaches me fastest.</p>
     </div>
-  </div>
+    <div class="btns">
+      <a class="btn primary" href="mailto:" data-mail data-icon="mail">Email Sazia</a>
+      <a class="btn cv-link" href="cv.pdf" target="_blank" rel="noopener" data-icon="doc">Download CV</a>
+    </div>
+  </div></div>
 </section>
 
+</main>
 <script src="assets/main.js"></script>
 <script src="assets/pubs.js"></script>
 <script>
   neuralCanvas(document.getElementById("net"));
-  focusRotator(document.getElementById("focus"), document.getElementById("focusDots"), 3600);
+  focusRotator(document.getElementById("focus"), document.getElementById("focusNav"), 4000);
 
-  let counted = false;
   loadPublications((d, mode) => {
     const s = d.stats;
-    const set = (id,v) => { const el=document.getElementById(id); if(v==null) return; if(!counted){ el.dataset.from=0; } else { el.dataset.from = parseInt(el.textContent.replace(/,/g,""))||0; } countTo(el, v); };
-    set("st-cites", s.citations); set("st-h", s.h); set("st-works", s.works); counted = true;
-    document.getElementById("sync").textContent = syncLabel(mode, d.at);
+    countTo(document.getElementById("st-cites"), s.citations);
+    countTo(document.getElementById("st-h"), s.h);
+    countTo(document.getElementById("st-works"), s.works);
+    if(s.works) document.getElementById("cta-papers").textContent = `Read all ${s.works} papers`;
+    showSync(mode, d.at);
 
-    // featured: flagged papers first, then most-cited first-author papers
+    const n = newestPaper(d.pubs);
+    if(n) document.getElementById("newest").innerHTML =
+      `<a href="${n.doi?'https://doi.org/'+n.doi:'publications.html'}"${n.doi?' target="_blank" rel="noopener"':''}><b>${esc(n.title)}</b></a>, <i>${esc(n.venue)}</i> (${n.date ? new Date(n.date).toLocaleDateString(undefined,{month:"short",year:"numeric"}) : n.year})`;
+
+    const rows = (s.byYear||[]).filter(r => r.cites>0).sort((a,b)=>a.year-b.year).slice(-8);
+    const box = document.getElementById("sparkBox");
+    if(rows.length >= 2){
+      const max = Math.max(...rows.map(r => r.cites));
+      const sp = document.getElementById("spark");
+      sp.innerHTML = rows.map((r,i) => `<i style="height:${Math.max(4, r.cites/max*100)}%;--i:${i}" title="${r.year}: ${r.cites} citations"></i>`).join("");
+      sp.setAttribute("aria-label", "Citations per year: " + rows.map(r => `${r.year}, ${r.cites}`).join("; "));
+      document.getElementById("sparkFrom").textContent = rows[0].year;
+      document.getElementById("sparkTo").textContent = rows[rows.length-1].year;
+      box.hidden = false; observeReveals(box);
+    }
+
     const pool = d.pubs.filter(p => p.type!=="review");
     const pick = [...pool.filter(p => p.featured), ...pool.filter(p => !p.featured && isFirst(p)).sort((a,b)=>(b.cites||0)-(a.cites||0))].slice(0,3);
-    document.getElementById("featured").innerHTML = pick.map((p,i) => `
-      <a class="paper reveal ${i?'d'+i:''}" href="${p.doi?'https://doi.org/'+p.doi:'publications.html'}" target="_blank" rel="noopener">
+    const feat = document.getElementById("featured");
+    feat.removeAttribute("aria-busy");
+    feat.innerHTML = pick.length ? pick.map((p,i) => `
+      <a class="paper" data-reveal style="--d:${i}" href="${p.doi?'https://doi.org/'+p.doi:'publications.html'}"${p.doi?' target="_blank" rel="noopener"':''}>
         <div><div class="venue">${esc(p.venue)}</div><h3>${esc(p.title)}</h3></div>
         <div class="meta"><span>${p.year}${isFirst(p)?' · <b>First author</b>':''}</span><span>${p.cites!=null?'<b>'+p.cites+'</b> citations':''}</span></div>
-      </a>`).join("");
-    observeReveals(document.getElementById("featured"));
+      </a>`).join("") : '<p class="state">No featured papers yet. <a class="tl" href="publications.html">See the full list</a>.</p>';
+    observeReveals(feat);
   });
 </script>
 </body>

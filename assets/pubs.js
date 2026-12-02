@@ -1,9 +1,5 @@
-/* ============ Publications: live from OpenAlex, with a built-in fallback ============
-   The site asks OpenAlex (a free scholarly database) for every paper linked to her
-   ORCID each time someone visits. New papers appear automatically once OpenAlex
-   indexes them (usually days to a few weeks after the DOI goes live).
-   FALLBACK is shown if OpenAlex can't be reached, and supplies papers that are still
-   under review (OpenAlex only knows published work). Add new under-review papers here.  */
+/* Publications load live from OpenAlex (matched by her ORCID) on every visit.
+   FALLBACK is shown when OpenAlex is unreachable, and is the only source for papers still under review. */
 
 const OPENALEX_AUTHOR = "orcid:0009-0006-2027-7148";
 const OPENALEX_MAILTO = "saziatahsin457@gmail.com";   // OpenAlex "polite pool": faster, more reliable
@@ -32,7 +28,7 @@ const FALLBACK = [
   {type:"review",year:2025,title:"Optimized Xcrs13 Ensemble Approach with Explainable AI for Histopathological Endometrial Cancer Classification",authors:["M. S. Tahosin","M. A. Sheakh","M. A. Alam","M. M. Hassan","S.-H. Lee","S. Abdulla","A. H. Sarower","A. R. Nabil"],venue:"Under review"},
   {type:"review",year:2025,title:"Recurrent Neural Networks for Predicting Temporal Evolution of Glioblastoma Multiforme from MRI Sequences",authors:["I. Das","A. Saha","T. C. Datta","M. A. Alam","S. K. Ghosh","M. S. Tahosin","M. A. Sheakh"],venue:"Under review"}
 ];
-/* Fallback numbers, used only if OpenAlex is unreachable */
+/* Used only when OpenAlex is unreachable. */
 const FALLBACK_STATS = {works:19, citations:574, h:13, i10:14};
 
 const normDoi = d => (d||"").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//,"");
@@ -53,7 +49,7 @@ function fromOpenAlex(w){
   let type = w.type==="book-chapter" ? "chapter" : w.type==="preprint" ? "preprint" : (src && src.type==="conference") ? "conference" : "journal";
   if(fb) type = fb.type;
   return {
-    type, year:w.publication_year, doi, cites:w.cited_by_count||0, featured: fb && fb.featured,
+    type, year:w.publication_year, date:w.publication_date||"", doi, cites:w.cited_by_count||0, featured: fb && fb.featured,
     title:(w.display_name||w.title||"").replace(/<[^>]+>/g,""),
     authors:(w.authorships||[]).map(a => a.author && a.author.display_name).filter(Boolean),
     venue: (src && src.display_name) || (fb && fb.venue) || "",
@@ -66,7 +62,7 @@ function fromOpenAlex(w){
 }
 
 async function fetchLive(){
-  const sel = "id,doi,display_name,publication_year,type,primary_location,authorships,cited_by_count,biblio,open_access,abstract_inverted_index";
+  const sel = "id,doi,display_name,publication_year,publication_date,type,primary_location,authorships,cited_by_count,biblio,open_access,abstract_inverted_index";
   const aRes = await fetch(`https://api.openalex.org/authors/${OPENALEX_AUTHOR}?mailto=${OPENALEX_MAILTO}`);
   if(!aRes.ok) throw new Error("OpenAlex unavailable");
   const authorId = (await aRes.clone().json()).id.split("/").pop();
@@ -89,17 +85,17 @@ async function fetchLive(){
   const pubs = [...byKey.values()];
   const stats = {works: pubs.filter(p => p.type!=="review").length, citations:a.cited_by_count, h:a.summary_stats && a.summary_stats.h_index, i10:a.summary_stats && a.summary_stats.i10_index, byYear:(a.counts_by_year||[]).map(c => ({year:c.year, cites:c.cited_by_count, works:c.works_count}))};
   const data = {pubs, stats, at: Date.now()};
-  try{ localStorage.setItem("st-pubs", JSON.stringify(data)); }catch(e){}
+  try{ localStorage.setItem("st-pubs-v2", JSON.stringify(data)); }catch(e){}
   return data;
 }
 
-/* Returns cached/fallback data immediately via onData, then live data when it arrives. */
+/* Calls onData with cached or fallback data at once, then again with live data when it arrives. */
 function loadPublications(onData){
   let cached = null;
-  try{ cached = JSON.parse(localStorage.getItem("st-pubs")||"null"); }catch(e){}
+  try{ cached = JSON.parse(localStorage.getItem("st-pubs-v2")||"null"); }catch(e){}
   onData(cached || {pubs: FALLBACK.map(f => ({...f, cites:null})), stats: FALLBACK_STATS, at:null}, cached ? "cached" : "fallback");
   fetchLive().then(d => onData(d, "live")).catch(() => {
-    document.querySelectorAll("#sync").forEach(el => el.textContent = cached ? "Showing figures last synced " + new Date(cached.at).toLocaleDateString() : "Showing saved publication list");
+    document.querySelectorAll("#sync").forEach(el => { el.dataset.state = "offline"; el.textContent = cached ? "OpenAlex could not be reached. Showing figures last synced " + new Date(cached.at).toLocaleDateString() + "." : "OpenAlex could not be reached. Showing the saved publication list."; });
   });
 }
 
@@ -111,12 +107,12 @@ function authorsHtml(list, max=12){
 }
 const LABEL = {journal:"Journal", conference:"Conference", chapter:"Book chapter", review:"Under review", preprint:"Preprint"};
 function syncLabel(mode, at){
-  if(mode==="live") return "● Live from OpenAlex · " + new Date(at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
-  if(mode==="cached") return "Last synced from OpenAlex " + new Date(at).toLocaleDateString() + " · refreshing…";
-  return "Connecting to OpenAlex…";
+  if(mode==="live") return "Live: updated from OpenAlex on " + new Date(at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+  if(mode==="cached") return "Last synced from OpenAlex " + new Date(at).toLocaleDateString() + ", refreshing now";
+  return "Loading the latest figures from OpenAlex";
 }
 
-/* ---------- citation export ---------- */
+
 function splitName(n){
   const parts = n.replace(/\s+/g," ").trim().split(" ");
   const last = parts.pop() || "";
@@ -146,4 +142,20 @@ function bibtex(p){
     [venueKey,p.venue],["year",p.year],["volume",p.volume],["number",p.issue],["pages",p.pages&&p.pages.replace("–","--")],["publisher",p.publisher],["doi",p.doi]]
     .filter(([,v]) => v);
   return `@${kind}{${first}${p.year}${word},\n` + f.map(([k,v]) => `  ${k} = {${v}}`).join(",\n") + "\n}";
+}
+
+/* newest published paper: by full date when OpenAlex supplies it, else by year */
+function newestPaper(pubs){
+  return pubs.filter(p => p.type!=="review").slice().sort((a,b) => (b.date||String(b.year)).localeCompare(a.date||String(a.year)))[0];
+}
+/* papers published within the last 120 days get a "New" tag (needs OpenAlex dates) */
+const isNew = p => p.date && (Date.now() - new Date(p.date)) < 120*864e5;
+
+/* marks the sync line as live and pulses its dot once when fresh data lands */
+function showSync(mode, at){
+  document.querySelectorAll("#sync").forEach(el => {
+    el.textContent = syncLabel(mode, at);
+    el.dataset.state = mode;
+    if(mode==="live"){ el.classList.remove("ping"); void el.offsetWidth; el.classList.add("ping"); }
+  });
 }
